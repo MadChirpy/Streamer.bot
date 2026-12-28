@@ -11,11 +11,11 @@ Note: I made no effort to make these generic, scripts are customized for my chan
 * **FirstViewer** - Announces the first, second and third viewer to arrive in the stream, stores their total values in Streamer.bot's Global Variables, also includes command to see a top 10 leaderboard.
 
 ## Known Issues
-**SupportTracker**
+**SupportTracker:**
 - The 'Cheer' notification announces bits as dollar values (i.e. 2 bits are announced as 0.02 bits), but it still tracks everything properly behind the scenes.
 - If a viewer subscriber X months in advance, it will add values for all months immediately, but also for the following resubscriptions, it's basically a loophole for "extra points", whoops.
 
-**FirstViewer** 
+**FirstViewer:** 
 - Only tracks chat messages, other notification such as channel point redeems and subscriptions are not recognized yet. 
 
 ## About Me
