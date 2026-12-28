@@ -1,8 +1,10 @@
-## Streamer.bot Actions
+# Custom Streamer.bot Actions
 
 A small collection of hastily written scripts for Streamer.bot.
 
 Download Streamer.bot here: https://streamer.bot/downloads
+
+Note: I made no effort to make these generic, scripts are customized for my channel, so you may have to change certain values and chat messages yourself.
 
 ## Contents
 * **SupportTracker** - Automatically tracks subscriptions, gifts, bits, donations and rewards to your channel, creates a JSON to store data, and exports a text file all users who have surpassed a certain threshold.
