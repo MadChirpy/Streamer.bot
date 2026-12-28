@@ -12,4 +12,4 @@ Note: I made no effort to make these generic, scripts are customized for my chan
 
 ## Known Issues
 * SupportTracker announces bits as dollar values (Example: 2 bits are announced as 0.02 bits), but it still tracks everything properly behind the scenes.
-* First Viewer only tracks chat messages, other notification such as channel point redeems and subscriptions are not recognized yet. 
+* FirstViewer only tracks chat messages, other notification such as channel point redeems and subscriptions are not recognized yet. 
