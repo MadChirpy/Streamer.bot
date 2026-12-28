@@ -15,4 +15,4 @@ Note: I made no effort to make these generic, scripts are customized for my chan
 * FirstViewer only tracks chat messages, other notification such as channel point redeems and subscriptions are not recognized yet. 
 
 ## About Me
-I go by MadChirpy and I'm a indie game developer and content creator. I stream on [Twitch](https://www.twitch.tv/madchirpy), post videos on [YouTube](https://www.youtube.com/@MadChirpy), and I'm currently working on a point-and-click horror adventure called [Shroud of Gloom](https://store.steampowered.com/app/3453420/Shroud_of_Gloom/), coming soon to Steam.
+I go by MadChirpy and I'm a indie game developer and content creator. I stream on [Twitch](https://www.twitch.tv/madchirpy), post videos on [YouTube](https://www.youtube.com/@MadChirpy), and I'm currently working on a point-and-click adventure called [Shroud of Gloom](https://store.steampowered.com/app/3453420/Shroud_of_Gloom/).
