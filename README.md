@@ -1,8 +1,6 @@
 # Custom Streamer.bot Actions
 
-A small collection of hastily written scripts for Streamer.bot.
-
-Download Streamer.bot here: https://streamer.bot/downloads
+A small collection of hastily written scripts for [Streamer.bot](https://streamer.bot/downloads).
 
 Note: I made no effort to make these generic, scripts are customized for my channel, so you may have to change certain usernames, values and chat messages yourself.
 
