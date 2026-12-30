@@ -2,13 +2,13 @@
 
 A small collection of hastily written scripts for [Streamer.bot](https://streamer.bot/downloads).
 
-You can find more information for any script inside the relevant sub-folder.
+You can find more information on any scripts inside their respective sub-folders.
 
 Note: I made no effort to make these generic, scripts are customized for my channel, so you may have to change certain usernames, values and chat messages yourself.
 
 ## Contents
-* **SupportTracker** - Automatically tracks subscriptions, gifts, bits, donations and rewards to your channel, stores all the data in a JSON and exports a leaderboard.
-* **FirstViewer** - Announces the first 3 viewers to arrive in the stream, stores their total values and also includes command to see a leaderboard.
+* **SupportTracker** - Automatically tracks subscriptions, gifts, bits, donations etc, stores all the data in a JSON file and exports a leaderboard.
+* **FirstChatter** - Announces the first 3 viewers to arrive in the stream, stores their total values and also includes command to see a leaderboard.
 
 ## About Me
 I go by MadChirpy and I'm a indie game developer and content creator. I stream on [Twitch](https://www.twitch.tv/madchirpy), post videos on [YouTube](https://www.youtube.com/@MadChirpy), and I'm currently working on a point-and-click adventure called [Shroud of Gloom](https://store.steampowered.com/app/3453420/Shroud_of_Gloom/).
