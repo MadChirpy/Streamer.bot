@@ -4,7 +4,7 @@ using Streamer.bot.Common.Events;
 
 public class CPHInline
 {
-    private string[] ignoredChatters = { "MadChirpy", "BotChirpy", "Streamlabs" };
+    private string[] ignoredChatters = { "BotChirpy", "Streamlabs" };
     private bool debugLogsInChat = false;
 
     public bool Execute()
@@ -18,13 +18,11 @@ public class CPHInline
             case EventType.StreamerbotStarted:
                 Reset();
                 break;
-            case EventType.TwitchFirstWord:
-                GetFirstChatter();
-                break;
             case EventType.CommandTriggered:
                 CheckCommand();
                 break;
             default:
+                GetFirstChatter();
                 break;
         }
 
@@ -33,18 +31,24 @@ public class CPHInline
 
     private void CheckCommand()
     {
-        string command = args["commandName"].ToString();
+        string command = args["command"].ToString();
 
         switch (command)
         {
-            case "ResetEarlyBirds":
+            case "!resetearlybirds":
                 Reset();
                 break;
-            case "EarlyBirdLeaderboard":
+            case "!earlybirds":
                 ShowLeaderboard();
                 break;
-            case "CheckUserEarlyBirdCount":
+            case "!earlybird":
                 CheckUserFirsts();
+                break;
+            case "!addearlybird":
+                AddEarlyBirdScore();
+                break;
+            case "!removeearlybird":
+                RemoveEarlyBirdScore();
                 break;
             default:
                 CPH.SendMessage("Command not recognized.");
@@ -63,12 +67,15 @@ public class CPHInline
     {
         string user = args["user"].ToString();
         int earlyBirdCount = CPH.GetGlobalVar<int>("EarlyBirdCount") + 1;
+        bool isAlreadyFirst = CPH.GetTwitchUserVar<bool>(user, "IsFirstToday", false);
 
-        if (IsUserIgnored(user) || earlyBirdCount >= 4)
-            return;
+        if (IsUserIgnored(user) || earlyBirdCount >= 4 || isAlreadyFirst) {  return; }
+
+        // Set this user as a first chatter this session
+        CPH.SetTwitchUserVar(user, "IsFirstToday", true, false);
 
         CPH.SetGlobalVar("EarlyBirdCount", earlyBirdCount);
-        //CPH.SetGlobalVar("FirstChatterArrived", true);
+
         int firstChats = CPH.GetTwitchUserVar<int?>(user, "FirstChats") ?? 0;
         firstChats++;
 
@@ -144,8 +151,48 @@ public class CPHInline
         string userName = args["user"].ToString();
         int firstChats = CPH.GetTwitchUserVar<int?>(userName, "FirstChats") ?? 0;
         string times = firstChats == 1 ? "time" : "times";
+
+        if (firstChats == 0)
+        {
+            CPH.SendMessage($"{userName} has never been an early bird.");
+            return;
+        }
+
         int rank = GetUserRank(userName);
         string rankString = firstChats != 0 ? $" (ranked #{rank})" : "";
         CPH.SendMessage($"{userName} has been an early bird {firstChats} {times}{rankString}.");
+    }
+
+    private void AddEarlyBirdScore()
+    {
+        ChangeEarlyBirdScore(true);
+    }
+
+    private void RemoveEarlyBirdScore()
+    {
+        ChangeEarlyBirdScore(false);
+    }
+
+    private void ChangeEarlyBirdScore(bool doIncrement)
+    {
+        string user = args.ContainsKey("input0") ? args["input0"].ToString() : null;
+
+        if (string.IsNullOrWhiteSpace(user))
+        {
+            CPH.SendMessage("Error: Missing user parameter. Usage: !addearlybird <username>");
+            return;
+        }
+
+        int firstChats = CPH.GetTwitchUserVar<int?>(user, "FirstChats") ?? 0;
+
+        firstChats = (doIncrement) ? firstChats + 1 : firstChats - 1;
+
+        CPH.SetTwitchUserVar(user, "FirstChats", firstChats);
+
+        string times = firstChats == 1 ? "time" : "times";
+        int rank = GetUserRank(user);
+
+        string value = (doIncrement) ? "+1" : "-1";
+        CPH.SendMessage($"Added {value} score to {user}, they have now been an early bird {firstChats} {times} (rank #{rank})!");
     }
 }
