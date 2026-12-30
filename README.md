@@ -7,8 +7,9 @@ You can find more information for any script inside the relevant sub-folder.
 Note: I made no effort to make these generic, scripts are customized for my channel, so you may have to change certain usernames, values and chat messages yourself.
 
 ## Contents
+
 * **CustomShoutouts** - Allows you to trigger and manage custom shoutout messages through chat commands.
-* **FirstViewer** - Announces the first 3 viewers to arrive in the stream and stores their stats, also includes commands to see a user's stats or a top leaderboard.
+* **FirstChatter** - Announces the first 3 viewers to arrive in the stream and stores their stats, also includes commands to see a user's stats or a top leaderboard.
 * **SupportTracker** - Automatically tracks subscriptions, gifts, bits, donations and rewards to your channel, stores all the data in a JSON, exports a formatted leaderboard, and more.
 
 ## About Me
