@@ -48,16 +48,6 @@ public class CPHInline
             return;
         }
 
-        //if (!_customShoutouts.ContainsKey(user))
-        //{
-        //    // Initialize the user if they don't exist in logs
-        //    _customShoutouts[user] = new StreamerData
-        //    {
-        //        Username = user,
-        //        CustomMessage = string.Empty,
-        //    };
-        //}
-
         // Update the custom message
         user = user.ToLower();
         _customShoutouts[user] = customMessage;
