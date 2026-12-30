@@ -27,7 +27,7 @@ Automatically tracks subscriptions, gifts, bits, donations and rewards to your c
 
 ## Known Issues
 - The 'Cheer' notification announces bits as dollar values in the chat (i.e. 2 bits are announced as 0.02 bits), but it still tracks everything properly behind the scenes.
-- If a viewer subscriber X months in advance, it will add values for all months immediately, but also for the following resubscriptions, it's basically a loophole for "extra points", whoops.
+- If a viewer subscribes X months in advance, it will add values for all months immediately, but also for the following resubscriptions, it's basically a loophole for "extra points", whoops.
 - If a viewer adds a name override, their rank will no longer display correctly in chat.
 
 ## About Me
