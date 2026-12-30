@@ -130,15 +130,15 @@ public class CPHInline
             case "tier 1":
             case "prime":
                 //add 5.99 to user * months
-                UpdateUserLog(user, "Subs", _tier1Sub * months);
+                UpdateUserLog(user, "Subs", _tier1Sub);
                 break;
             case "tier 2":
                 //add 9.99 to user * months
-                UpdateUserLog(user, "Subs", _tier2Sub * months);
+                UpdateUserLog(user, "Subs", _tier2Sub);
                 break;
             case "tier 3":
                 //add 24.99 to user * months
-                UpdateUserLog(user, "Subs", _tier3Sub * months);
+                UpdateUserLog(user, "Subs", _tier3Sub);
                 break;
             default:
                 if (_announceErrors)
@@ -301,7 +301,7 @@ public class CPHInline
         // Check if bot should announce in chat
         if (isTest != "True" && _announceEvents)
         {
-            CPH.SendMessage($"{user} cheered {amount} bits! madchiL", true, true);
+            CPH.SendMessage($"{user} cheered {bits} bits! madchiL", true, true);
         }
         else if (isTest == "True" && _announceTests)
         {
@@ -416,11 +416,18 @@ public class CPHInline
         // Read the supporter list from the file
         string[] supporterList = File.ReadAllLines("SupporterList.txt");
 
+        // Get the user's NameOverride
+        string nameOverride = string.Empty;
+        if (_userLogs.ContainsKey(user))
+        {
+            nameOverride = _userLogs[user].NameOverride;
+        }
+
         // Check if the user is in the supporter list
         int rank = -1;
         for (int i = 0; i < supporterList.Length; i++)
         {
-            if (supporterList[i] == user)
+            if (supporterList[i] == user || (nameOverride != string.Empty && supporterList[i] == nameOverride))
             {
                 rank = i + 1; // Rank is 1-based
                 break;
