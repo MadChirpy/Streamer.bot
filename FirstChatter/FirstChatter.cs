@@ -4,7 +4,7 @@ using Streamer.bot.Common.Events;
 
 public class CPHInline
 {
-    private string[] ignoredChatters = { "BotChirpy", "Streamlabs" };
+    private string[] ignoredChatters = { "MadChirpy", "BotChirpy", "Streamlabs" };
     private bool debugLogsInChat = false;
 
     public bool Execute()
