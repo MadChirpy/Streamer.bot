@@ -10,6 +10,7 @@ Note: I made no effort to make these generic, scripts are customized for my chan
 
 * **CustomShoutouts** - Allows you to trigger and manage custom shoutout messages through chat commands.
 * **FirstChatter** - Announces the first 3 viewers to arrive in the stream and stores their stats, also includes commands to see a user's stats or a top leaderboard.
+* **GameIdeaGenerator** - Generates a new game idea by randomly selecting a style, theme, genre and twist.
 * **SupportTracker** - Automatically tracks subscriptions, gifts, bits, donations and rewards to your channel, stores all the data in a JSON, exports a formatted leaderboard, and more.
 
 ## About Me
