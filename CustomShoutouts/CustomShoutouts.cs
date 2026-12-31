@@ -29,8 +29,7 @@ public class CPHInline
         }
 
         // Send a message with the custom shoutout if one exists
-        user = user.ToLower();
-        if (_customShoutouts.ContainsKey(user))
+        if (_customShoutouts.ContainsKey(user.ToLower()))
         {
             CPH.SendMessage($"Check out @{user} - " + _customShoutouts[user]);
         }
